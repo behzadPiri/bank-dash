@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "dashboard": "Admissions Dashboard",
+    "students": "Students",
+    "teachers": "Teachers",
+    "events": "Events & Calendar",
+    "finance": "Finance",
+    "food": "Meal Plan",
+    "chat": "Messages & Chat",
+    "activity": "Activity & Notifications"
+  },
+  "dashboard": {
+    "insightPanel": {
+      "adminRole": "Admin",
+      "recentStudents": {
+        "title": "Recent Students",
+        "subtitle": "You have {count} students",
+        "addStudent": "Add new student"
+      },
+      "messages": {
+        "title": "Messages",
+        "sampleText": "Lorem ipsum dolor sit amet..."
+      },
+      "foods": {
+        "title": "Current Foods Menu",
+        "sampleText": "Lorem ipsum dolor sit amet..."
+      },
+      "common": {
+        "viewMore": "View more"
+      }
+    },
+    "common": {
+      "viewMore": "View more"
+    },
+    "main": {
+      "header": "Dashboard",
+      "searchPlaceholder": "Search students, classes, or events...",
+      "kpi": {
+        "students": {
+          "label": "Students",
+          "description": "Total enrolled students"
+        },
+        "teachers": {
+          "label": "Teachers",
+          "description": "Active teaching staff"
+        },
+        "events": {
+          "label": "Events",
+          "description": "Upcoming school events"
+        },
+        "income": {
+          "label": "Income",
+          "description": "This month tuition income"
+        }
+      },
+      "charts": {
+        "performance": {
+          "title": "School Performance",
+          "subtitle": "Overall performance across grades"
+        },
+        "finance": {
+          "title": "School Finance",
+          "subtitle": "Income overview by month"
+        }
+      },
+      "calendar": {
+        "title": "School Calendar",
+        "subtitle": "Planned school events",
+        "today": "Today",
+        "noEvents": "No events on this day",
+        "monthPrev": "Previous month",
+        "monthNext": "Next month"
+      },
+      "table": {
+        "title": "Unpaid Students Tuition",
+        "subtitle": "Students with outstanding tuition this month",
+        "columns": {
+          "student": "Student",
+          "studentId": "Student ID",
+          "class": "Class",
+          "amount": "Amount",
+          "actions": "Actions"
+        },
+        "actions": {
+          "print": "Print invoice",
+          "openMenu": "More actions",
+          "viewProfile": "View profile",
+          "sendReminder": "Send payment reminder",
+          "markPaid": "Mark as paid"
+        },
+        "pagination": {
+          "previous": "Previous",
+          "next": "Next",
+          "page": "Page {page} of {total}"
+        },
+        "empty": "There are no unpaid students in this list."
+      }
+    }
+  }
+}
