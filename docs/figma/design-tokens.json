@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 2,
+  "documentationUpdatedOn": "2026-12-30",
+  "file": {
+    "key": "SivHAnR9ib9hlAcosggv2P",
+    "url": "https://www.figma.com/design/SivHAnR9ib9hlAcosggv2P/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=0-1&p=f&t=C7ALALuX0JX8Vsgy-0",
+    "exactFileName": null,
+    "exactFileNameStatus": "unknown/unverified"
+  },
+  "statusMetadata": {
+    "overallStatus": "official-figma-tokens-unknown; export-derived implementation references available",
+    "structureAndVisibleContent": "Visually confirmed (guide inspection, 2026-12-29)",
+    "exportDerivedGeometry": "Measured from export (2026-12-30)",
+    "exportDerivedFlatColors": "Sampled color from export (2026-12-30)",
+    "exportDerivedTypographyAndRadii": "Inference from export",
+    "officialTokensStatus": "unknown/unverified",
+    "visualInspectionScope": [
+      "screen identity",
+      "structure",
+      "visible content"
+    ],
+    "notConfirmedByExportOrInspection": [
+      "official Figma variables",
+      "official Figma variable collections and modes",
+      "official Figma text styles",
+      "official Figma color styles",
+      "official Figma effect styles",
+      "official Figma grid styles",
+      "Auto Layout rules",
+      "component variants and properties",
+      "exact font family from PNG",
+      "exact font weights from PNG",
+      "exact line heights from PNG",
+      "exact letter spacing from PNG",
+      "exact corner radii from PNG",
+      "full gradient definitions",
+      "CSS breakpoints and intermediate-width behavior",
+      "missing interaction states and screens"
+    ],
+    "note": "Measured/sampled values are implementation references only, not official Figma tokens. Previously recorded AGENTS.md values remain separate and are not overwritten."
+  },
+  "figmaMcpExtraction": {
+    "attemptedOn": "2026-12-29",
+    "plan": "Starter",
+    "seats": [
+      "Full",
+      "View"
+    ],
+    "callsSucceeded": [
+      "whoami",
+      "create_session"
+    ],
+    "firstFailedCall": "get_metadata",
+    "status": "blocked-quota",
+    "failureReason": "You've reached the Figma MCP tool call limit on the Starter plan.",
+    "freshDesignDataReturned": false,
+    "callsDuringVisualInspectionStage": 0,
+    "callsDuringExportMeasurementStage": 0
+  },
+  "visualInspectionMetadata": {
+    "performedOn": "2026-12-29",
+    "label": "Visually confirmed (guide inspection, 2026-12-29)",
+    "method": "Read-only visual inspection of public Figma file outside Figma MCP; no account login; no Inspect/Dev Mode",
+    "scope": "screen identity, structure, and visible content only",
+    "exactTokenValuesProvided": false
+  },
+  "officialFigmaTokens": {
+    "variables": null,
+    "variableCollections": null,
+    "variableModes": null,
+    "textStyles": null,
+    "colorStyles": null,
+    "effectStyles": null,
+    "gridStyles": null,
+    "autoLayoutRules": null,
+    "componentVariants": null,
+    "status": "unknown/unverified"
+  },
+  "exportInventory": {
+    "evidenceLabel": "Measured from export (2026-12-30)",
+    "totalPngs": 30,
+    "groups": {
+      "desktop": {
+        "pngs": 10,
+        "pngWidthPx": 2880,
+        "scale": "2x",
+        "logicalWidthPx": 1440
+      },
+      "tablet": {
+        "pngs": 10,
+        "pngWidthPx": 2048,
+        "scale": "2x",
+        "logicalWidthPx": 1024
+      },
+      "mobile": {
+        "pngs": 10,
+        "pngWidthPx": 1125,
+        "scale": "3x",
+        "logicalWidthPx": 375
+      }
+    },
+    "screenLogicalHeightsPx": [
+      {
+        "screen": "Main Dashboard",
+        "desktop": 1175,
+        "tablet": 936,
+        "mobile": 1778
+      },
+      {
+        "screen": "Transaction",
+        "desktop": 1024,
+        "tablet": 771,
+        "mobile": 1095
+      },
+      {
+        "screen": "Accounts",
+        "desktop": 1024,
+        "tablet": 782,
+        "mobile": 1488
+      },
+      {
+        "screen": "Investments",
+        "desktop": 1024,
+        "tablet": 795,
+        "mobile": 1577
+      },
+      {
+        "screen": "Credit Cards",
+        "desktop": 1319,
+        "tablet": 1002,
+        "mobile": 1983
+      },
+      {
+        "screen": "Loans",
+        "desktop": 1024,
+        "tablet": 784,
+        "mobile": 812
+      },
+      {
+        "screen": "Services",
+        "desktop": 1024,
+        "tablet": 784,
+        "mobile": 812
+      },
+      {
+        "screen": "Setting Page 1 - Settings tab: Edit Profile",
+        "desktop": 1024,
+        "tablet": 784,
+        "mobile": 1333
+      },
+      {
+        "screen": "Setting Page 2 - Settings tab: Preference",
+        "desktop": 1024,
+        "tablet": 784,
+        "mobile": 812
+      },
+      {
+        "screen": "Setting Page 3 - Settings tab: Security",
+        "desktop": 1024,
+        "tablet": 784,
+        "mobile": 812
+      }
+    ]
+  },
+  "exportDerived": {
+    "measuredLayout": {
+      "evidenceLabel": "Measured from export (2026-12-30)",
+      "desktop": {
+        "sidebarPx": 250,
+        "headerPx": 100,
+        "mainSidePaddingPx": 40,
+        "contentWidthPx": 1110,
+        "dominantCardGapPx": 30,
+        "recurringGridsPx": [
+          "350 + 30 + 350 + 30 + 350",
+          "730 + 30 + 350",
+          "350 + 30 + 730",
+          "540 + 30 + 540",
+          "445 + 30 + 635",
+          "inverse 635 + 30 + 445"
+        ],
+        "summaryColumns": "four columns of 255 px with 30 px gaps",
+        "fullWidthRowsPx": 1110,
+        "summaryCardHeightPx": "about 120",
+        "bankCardSizePx": "about 350 x 235",
+        "listRowHeightPx": "about 90",
+        "inputAndPrimaryButtonHeightPx": "about 50",
+        "outlinePillButtonHeightPx": "about 40"
+      },
+      "tablet": {
+        "sidebarPx": "about 230 (expanded)",
+        "headerPx": "about 85-90",
+        "contentSidePaddingPx": "about 25-26",
+        "innerContentWidthPx": "about 743",
+        "majorGapsPx": "commonly 24-26",
+        "layoutModel": "compressed desktop layout, not stacked mobile; multi-column grids, full tables, side-by-side panels remain"
+      },
+      "mobile": {
+        "shell": "hamburger left, centered title, avatar right, full-width pill search below",
+        "absentShellItems": [
+          "sidebar",
+          "bottom navigation",
+          "logo",
+          "settings gear",
+          "notification bell"
+        ],
+        "avatarPx": 35,
+        "pageSidePaddingPx": 25,
+        "contentWidthPx": 325,
+        "searchSizePx": "about 325 x 40",
+        "settingsOuterCardWidthPx": 325,
+        "settingsInnerPaddingPx": "about 20",
+        "layoutModel": "mostly single-column stacking",
+        "layoutExceptions": [
+          "Accounts 2 x 2 summary grid",
+          "compact Investments and Loans tables",
+          "three Settings tabs across"
+        ],
+        "peekingBankCardsPx": "about 265 x 170 with about 65 px of next card visible",
+        "peekingRows": [
+          "bank cards",
+          "Loans summary metrics",
+          "Services featured cards"
+        ]
+      }
+    },
+    "observedInExport": {
+      "evidenceLabel": "Observed in export (2026-12-30)",
+      "tabletOverflowRisk": [
+        "dashboard transaction titles",
+        "tables",
+        "service rows",
+        "summary cards",
+        "card list"
+      ],
+      "tabletOverflowNote": "Truncation/overflow risk is already visible at 1024 px; Persian/RTL and larger currency values increase risk.",
+      "mobileBackgroundInconsistency": "Dashboard content sits on white without large section cards; other screens use pale gray background with white cards/rows. Observed inconsistency, not a decided product rule."
+    },
+    "inferenceFromExport": {
+      "evidenceLabel": "Inference from export",
+      "radii": {
+        "desktopLargeCardPx": "about 25",
+        "desktopConsistencyNote": "Consistent with previously recorded 25 px desktop reference",
+        "mobileLargeCardPx": "about 15-20",
+        "mobileNote": "Inference from export; smaller than recorded desktop 25 px reference"
+      },
+      "mobilePeekingRowsInteraction": "Possible horizontal scroll/carousel inferred from peeking content; behavior not confirmed",
+      "typography": {
+        "fontFamilyStatus": "Inter remains previously recorded reference only; family cannot be proven from PNGs",
+        "exactWeightsStatus": "unknown/unverified",
+        "lineHeightStatus": "unknown/unverified",
+        "letterSpacingStatus": "unknown/unverified",
+        "desktop": {
+          "consistentWithRecordedHierarchyPx": "28/22/16",
+          "labelsDatesTableHeadersPx": "about 14-16",
+          "chartLabelsPx": "about 12-14",
+          "bankCardMicroLabelsPx": "about 11-12"
+        },
+        "tablet": {
+          "titlesPx": "about 26-28",
+          "sectionHeadingsPx": "about 20-22",
+          "bodyTableFormTextPx": "about 14-16",
+          "secondaryAndChartTextPx": "about 12-14"
+        },
+        "mobile": {
+          "titlePx": "about 20",
+          "sectionHeadingsPx": "about 16-18",
+          "primaryRowTitlesPx": "about 14-16",
+          "bodyAndFormLabelsPx": "about 13-14",
+          "secondaryTextPx": "about 12-13",
+          "chartLabelsPx": "about 11-12"
+        }
+      }
+    },
+    "sampledColors": {
+      "evidenceLabel": "Sampled color from export (2026-12-30)",
+      "scope": "Flat-area pixel samples from exported PNGs; implementation references only; not official Figma tokens",
+      "flatAreas": [
+        {
+          "role": "page background",
+          "value": "#F5F7FA"
+        },
+        {
+          "role": "surface",
+          "value": "#FFFFFF"
+        },
+        {
+          "role": "navy headings",
+          "value": "#343C6A"
+        },
+        {
+          "role": "near-black text",
+          "value": "#232323"
+        },
+        {
+          "role": "secondary blue-gray",
+          "value": "#718EBF"
+        },
+        {
+          "role": "inactive navigation gray",
+          "value": "#B1B1B1"
+        },
+        {
+          "role": "saturated primary blue",
+          "value": "#1814F3",
+          "relatedPixels": [
+            "#1A16F3"
+          ],
+          "conflictId": "primary-blue"
+        },
+        {
+          "role": "teal",
+          "value": "#16DBCC"
+        },
+        {
+          "role": "positive green",
+          "value": "#41D4A8"
+        },
+        {
+          "role": "negative red",
+          "value": "#FF4B4A"
+        },
+        {
+          "role": "pink/red accent",
+          "value": "#FE5C73"
+        },
+        {
+          "role": "orange",
+          "value": "#FC7900"
+        },
+        {
+          "role": "amber",
+          "value": "#FCAA0B"
+        },
+        {
+          "role": "magenta",
+          "value": "#FA00FF"
+        },
+        {
+          "role": "pink",
+          "value": "#FF82AC"
+        },
+        {
+          "role": "border/divider",
+          "value": "#E6EFF5"
+        },
+        {
+          "role": "border/divider",
+          "value": "#DFEAF2"
+        },
+        {
+          "role": "icon tint",
+          "value": "#E7EDFF"
+        },
+        {
+          "role": "icon tint",
+          "value": "#FFE0EB"
+        },
+        {
+          "role": "icon tint",
+          "value": "#DCFAF8"
+        },
+        {
+          "role": "icon tint",
+          "value": "#FFF5D9"
+        }
+      ],
+      "gradients": {
+        "evidenceLabel": "Sampled color from export (2026-12-30)",
+        "observed": "Bank cards use gradients, not flat color",
+        "sampledDesktopMobileCardBlue": {
+          "fromApprox": "#4B48ED",
+          "towardApprox": "#1814F3"
+        },
+        "notFullGradientDefinition": true,
+        "previouslyRecordedEndpointsReference": {
+          "from": "#4C49ED",
+          "to": "#0A06F4",
+          "evidenceLabel": "Previously recorded in AGENTS.md",
+          "scopeNote": "Remains in previously recorded category; not overwritten by sample"
+        },
+        "comparisonStatus": "difference-flagged-for-verification"
+      }
+    }
+  },
+  "conflicts": [
+    {
+      "id": "primary-blue",
+      "area": "Primary blue",
+      "previouslyRecorded": {
+        "evidenceLabel": "Previously recorded in AGENTS.md",
+        "tokenName": "Primary 3",
+        "value": "#2D60FF"
+      },
+      "exportDerived": {
+        "evidenceLabel": "Sampled color from export (2026-12-30)",
+        "value": "#1814F3",
+        "relatedPixels": [
+          "#1A16F3"
+        ]
+      },
+      "status": "unresolved-conflict",
+      "note": "PNG sample does not match the previously recorded Primary 3 value. Both values are retained; neither is silently chosen. Official Figma value remains unknown/unverified."
+    },
+    {
+      "id": "card-gradient-endpoints",
+      "area": "Bank-card blue gradient",
+      "previouslyRecorded": {
+        "evidenceLabel": "Previously recorded in AGENTS.md",
+        "from": "#4C49ED",
+        "to": "#0A06F4",
+        "scopeNote": "Prior Main Dashboard record only"
+      },
+      "exportDerived": {
+        "evidenceLabel": "Sampled color from export (2026-12-30)",
+        "description": "Sampled desktop/mobile card blue moves roughly from #4B48ED toward #1814F3",
+        "fromApprox": "#4B48ED",
+        "towardApprox": "#1814F3",
+        "notFullGradientDefinition": true
+      },
+      "status": "difference-flagged-for-verification",
+      "note": "Not a full gradient definition; samples differ from previously recorded endpoints. Both retained; official gradient remains unknown/unverified."
+    }
+  ],
+  "priorAgentsReferences": {
+    "evidenceLabel": "Previously recorded in AGENTS.md",
+    "note": "Reference values only; not official tokens for all screens and not overwritten by export measurements/samples. Conflicts with samples are recorded in the conflicts array.",
+    "shellDimensions": {
+      "referenceDesktopFrameWidth": "1440px",
+      "sidebar": "250px",
+      "headerHeight": "100px",
+      "mainContentPadding": "40px",
+      "mainContentAreaWidth": "1110px",
+      "mainContentBackground": "#F5F7FA"
+    },
+    "namedColors": {
+      "Primary 2": "#343C6A",
+      "Primary 3": "#2D60FF",
+      "Secondery": "#FE5C73",
+      "text|dark": "#4F4F4F",
+      "icon|light": "#EFF3F9"
+    },
+    "otherObservedColors": [
+      "#718EBF",
+      "#232323",
+      "#FFFFFF",
+      "#F3F3F5",
+      "#E6EFF5",
+      "#DFEAF2",
+      "#16DBCC",
+      "#41D4A8",
+      "#FF4B4A"
+    ],
+    "observedGradient": {
+      "from": "#4C49ED",
+      "to": "#0A06F4",
+      "scope": "Main Dashboard prior record only; file-wide use unconfirmed"
+    },
+    "typography": {
+      "family": "Inter",
+      "styles": [
+        {
+          "name": "Heading one",
+          "size": "28px",
+          "weight": 600,
+          "weightName": "SemiBold"
+        },
+        {
+          "name": "Heading two",
+          "size": "22px",
+          "weight": 600,
+          "weightName": "SemiBold"
+        },
+        {
+          "name": "Heading three",
+          "size": "18px",
+          "weight": 500,
+          "weightName": "Medium"
+        },
+        {
+          "name": "Body one",
+          "size": "16px",
+          "weight": 400,
+          "weightName": "Regular"
+        },
+        {
+          "name": "Body two",
+          "size": "15px",
+          "weight": 400,
+          "weightName": "Regular"
+        }
+      ],
+      "priorFigmaLineHeightOutput": 100,
+      "priorLetterSpacing": 0,
+      "cssEquivalentStatus": "unknown/unverified"
+    },
+    "shapeAndShadow": {
+      "shadow1": {
+        "color": "#E7E4E8CC",
+        "offset": {
+          "x": 4,
+          "y": 4
+        },
+        "blur": 18,
+        "spread": -2
+      },
+      "observedRadii": {
+        "card": "25px",
+        "capsule": "30px",
+        "generalizationConfirmed": false
+      }
+    }
+  },
+  "semanticTokenSystem": {
+    "status": "not-created",
+    "approvalStatus": "unapproved proposal",
+    "themeValuesStatus": "unknown/unverified",
+    "requiredProductThemes": [
+      "Morning",
+      "Afternoon",
+      "Night",
+      "Automatic"
+    ],
+    "automaticTimeRanges": null,
+    "automaticTimeRangesStatus": "undecided"
+  }
+}
