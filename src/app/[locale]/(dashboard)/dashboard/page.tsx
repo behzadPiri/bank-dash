@@ -1,7 +1,6 @@
-import type {Metadata} from 'next';
 import {Dashboard} from '@/features/dashboard';
 import {resolveAppLocale} from '@/i18n/locale';
-import {getPageTranslator} from '@/i18n/page-messages';
+import {createPageMetadata} from '@/i18n/page-metadata';
 import enMessages from '@/messages/en/dashboard.json';
 import faMessages from '@/messages/fa/dashboard.json';
 
@@ -11,13 +10,8 @@ type DashboardPageProps = {
   params: Promise<{locale: string}>;
 };
 
-export async function generateMetadata({
-  params
-}: DashboardPageProps): Promise<Metadata> {
-  const {locale: localeParam} = await params;
-  const locale = resolveAppLocale(localeParam);
-  const t = getPageTranslator(locale, messages);
-  return {title: t('title')};
+export function generateMetadata({params}: DashboardPageProps) {
+  return createPageMetadata(params, messages);
 }
 
 /**

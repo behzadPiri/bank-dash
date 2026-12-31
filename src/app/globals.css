@@ -48,6 +48,12 @@
   --z-overlay: 40;
   --z-modal: 50;
   --z-toast: 60;
+
+  /* ابعاد پوسته؛ در breakpointهای تبلت و دسکتاپ بازنویسی می‌شوند. */
+  --layout-sidebar-width: 14.375rem;
+  --layout-header-height: 5.5rem;
+  --layout-main-padding: 1.5625rem;
+  --layout-content-max-width: 69.375rem;
 }
 
 :root,
@@ -65,7 +71,7 @@ html[data-theme="morning"] {
   --color-brand: #1814f3;
   --color-brand-hover: #110ec4;
   --color-brand-soft: #e7edff;
-  --color-accent: #c62e4e;
+  --color-accent: #bd2947;
   --color-accent-soft: #ffe0eb;
   --color-success: #0b7a6b;
   --color-success-soft: #dcfaf8;
@@ -75,15 +81,21 @@ html[data-theme="morning"] {
   --color-danger-soft: #ffe0e0;
   --color-info: #1814f3;
   --color-info-soft: #e7edff;
-  --color-chart-primary: #1814f3;
-  --color-chart-secondary: #fe5c73;
-  --color-chart-tertiary: #16dbcc;
-  --color-chart-quaternary: #fcaa0b;
-  --color-chart-quinary: #ff82ac;
+  /* رنگ‌های تزئینی/نمودار از رنگ‌های متنی امن جدا نگه داشته می‌شوند. */
+  --color-decorative-accent-pink: #fe5c73;
+  --color-decorative-accent-teal: #16dbcc;
+  --color-decorative-accent-yellow: #fcaa0b;
+  --color-decorative-accent-rose: #ff82ac;
+  --color-chart-primary: var(--color-brand);
+  --color-chart-secondary: var(--color-decorative-accent-pink);
+  --color-chart-tertiary: var(--color-decorative-accent-teal);
+  --color-chart-quaternary: var(--color-decorative-accent-yellow);
+  --color-chart-quinary: var(--color-decorative-accent-rose);
   --gradient-brand-from: #4b48ed;
   --gradient-brand-to: #1814f3;
   --color-shadow: #e7e4e8cc;
   --color-bg-skeleton: #e6eff5;
+  --color-bg-overlay: #0f172a80;
 }
 
 html[data-theme="afternoon"] {
@@ -97,9 +109,10 @@ html[data-theme="afternoon"] {
   --color-text-on-brand: #ffffff;
   --color-border: #e8d5bd;
   --color-border-strong: #a88564;
-  --color-brand: #964700;
-  --color-brand-hover: #773800;
-  --color-brand-soft: #ffe8c7;
+  /* سطح/مرزها گرم‌اند اما هویت برندی و کنترل‌های اصلی در خانواده آبی می‌مانند. */
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-brand-soft: #e2ebff;
   --color-accent: #a83252;
   --color-accent-soft: #ffe0e8;
   --color-success: #1b6e5a;
@@ -110,15 +123,20 @@ html[data-theme="afternoon"] {
   --color-danger-soft: #ffe1e1;
   --color-info: #1d5a9e;
   --color-info-soft: #e1eeff;
-  --color-chart-primary: #964700;
-  --color-chart-secondary: #c2415e;
-  --color-chart-tertiary: #1b8a78;
-  --color-chart-quaternary: #b26a00;
-  --color-chart-quinary: #b45b8a;
-  --gradient-brand-from: #d97706;
-  --gradient-brand-to: #964700;
+  --color-decorative-accent-pink: #e85d7a;
+  --color-decorative-accent-teal: #19b8a8;
+  --color-decorative-accent-yellow: #e6a019;
+  --color-decorative-accent-rose: #f27aa0;
+  --color-chart-primary: var(--color-brand);
+  --color-chart-secondary: var(--color-decorative-accent-pink);
+  --color-chart-tertiary: var(--color-decorative-accent-teal);
+  --color-chart-quaternary: var(--color-decorative-accent-yellow);
+  --color-chart-quinary: var(--color-decorative-accent-rose);
+  --gradient-brand-from: #4b6ff5;
+  --gradient-brand-to: #1d4ed8;
   --color-shadow: #8a6a4a33;
   --color-bg-skeleton: #f1e1cc;
+  --color-bg-overlay: #2a211880;
 }
 
 html[data-theme="night"] {
@@ -145,15 +163,34 @@ html[data-theme="night"] {
   --color-danger-soft: #3d1d22;
   --color-info: #8ca9ff;
   --color-info-soft: #1b2b52;
-  --color-chart-primary: #7c9bff;
-  --color-chart-secondary: #ff8fa3;
-  --color-chart-tertiary: #58d6b7;
-  --color-chart-quaternary: #f4c152;
-  --color-chart-quinary: #dba6ff;
+  --color-decorative-accent-pink: #ff8fa3;
+  --color-decorative-accent-teal: #58d6b7;
+  --color-decorative-accent-yellow: #f4c152;
+  --color-decorative-accent-rose: #dba6ff;
+  --color-chart-primary: var(--color-brand);
+  --color-chart-secondary: var(--color-decorative-accent-pink);
+  --color-chart-tertiary: var(--color-decorative-accent-teal);
+  --color-chart-quaternary: var(--color-decorative-accent-yellow);
+  --color-chart-quinary: var(--color-decorative-accent-rose);
   --gradient-brand-from: #2e3d8f;
   --gradient-brand-to: #1b2760;
   --color-shadow: #00000080;
   --color-bg-skeleton: #22324a;
+  --color-bg-overlay: #000000a6;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-main-padding: 1.625rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --layout-sidebar-width: 15.625rem;
+    --layout-header-height: 6.25rem;
+    --layout-main-padding: 2.5rem;
+  }
 }
 
 /*
@@ -188,6 +225,11 @@ html[data-theme="night"] {
   --color-chart-3: var(--color-chart-tertiary);
   --color-chart-4: var(--color-chart-quaternary);
   --color-chart-5: var(--color-chart-quinary);
+  --color-decorative-pink: var(--color-decorative-accent-pink);
+  --color-decorative-teal: var(--color-decorative-accent-teal);
+  --color-decorative-yellow: var(--color-decorative-accent-yellow);
+  --color-decorative-rose: var(--color-decorative-accent-rose);
+  --color-overlay: var(--color-bg-overlay);
   --color-skeleton: var(--color-bg-skeleton);
   --font-fa: var(--font-stack-fa);
   --font-en: var(--font-stack-en);

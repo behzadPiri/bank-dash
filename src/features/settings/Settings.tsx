@@ -3,6 +3,7 @@ import {getPageTranslator} from '@/i18n/page-messages';
 import type {AppLocale} from '@/i18n/routing';
 import enMessages from '@/messages/en/settings.json';
 import faMessages from '@/messages/fa/settings.json';
+import {PagePlaceholder} from '@/shared/components/PagePlaceholder';
 import type {SettingsTab} from './types';
 
 const messages = {fa: faMessages, en: enMessages};
@@ -35,9 +36,7 @@ export function Settings({
   const t = getPageTranslator(locale, messages);
 
   return (
-    <section className="space-y-4">
-      <h1 className="text-heading-1 font-bold text-fg">{t('title')}</h1>
-      <p className="text-body-1 text-fg-muted">{t('description')}</p>
+    <PagePlaceholder title={t('title')} description={t('description')}>
       <nav aria-label={t('tabsLabel')} className="flex flex-wrap gap-2">
         {tabIds.map((tab) => (
           <Link
@@ -54,6 +53,6 @@ export function Settings({
           </Link>
         ))}
       </nav>
-    </section>
+    </PagePlaceholder>
   );
 }

@@ -1,7 +1,6 @@
-import type {Metadata} from 'next';
 import {Transactions} from '@/features/transactions';
 import {resolveAppLocale} from '@/i18n/locale';
-import {getPageTranslator} from '@/i18n/page-messages';
+import {createPageMetadata} from '@/i18n/page-metadata';
 import enMessages from '@/messages/en/transactions.json';
 import faMessages from '@/messages/fa/transactions.json';
 
@@ -11,13 +10,8 @@ type TransactionsPageProps = {
   params: Promise<{locale: string}>;
 };
 
-export async function generateMetadata({
-  params
-}: TransactionsPageProps): Promise<Metadata> {
-  const {locale: localeParam} = await params;
-  const locale = resolveAppLocale(localeParam);
-  const t = getPageTranslator(locale, messages);
-  return {title: t('title')};
+export function generateMetadata({params}: TransactionsPageProps) {
+  return createPageMetadata(params, messages);
 }
 
 /**
