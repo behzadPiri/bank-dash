@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "title": "بانک‌داش",
+    "description": "پایه داشبورد بانکی بانک‌داش"
+  },
+  "header": {
+    "brandLabel": "بانک‌داش"
+  },
+  "language": {
+    "label": "زبان",
+    "fa": "فارسی",
+    "en": "English",
+    "switchTo": "تغییر زبان به {language}"
+  },
+  "theme": {
+    "label": "تم",
+    "morning": "صبح",
+    "afternoon": "بعدازظهر",
+    "night": "شب",
+    "automatic": "خودکار"
+  }
+}

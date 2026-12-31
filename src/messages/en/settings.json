@@ -1,0 +1,10 @@
+{
+  "title": "Settings",
+  "description": "Settings foundation is ready; page implementation is a later stage.",
+  "tabsLabel": "Settings tabs",
+  "tabs": {
+    "editProfile": "Edit Profile",
+    "preferences": "Preferences",
+    "security": "Security"
+  }
+}

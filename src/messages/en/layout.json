@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "title": "BankDash",
+    "description": "BankDash banking dashboard foundation"
+  },
+  "header": {
+    "brandLabel": "BankDash"
+  },
+  "language": {
+    "label": "Language",
+    "fa": "فارسی",
+    "en": "English",
+    "switchTo": "Switch language to {language}"
+  },
+  "theme": {
+    "label": "Theme",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "night": "Night",
+    "automatic": "Automatic"
+  }
+}
