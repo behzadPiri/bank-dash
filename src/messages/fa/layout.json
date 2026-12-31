@@ -4,7 +4,30 @@
     "description": "پایه داشبورد بانکی بانک‌داش"
   },
   "header": {
-    "brandLabel": "بانک‌داش"
+    "brandLabel": "بانک‌داش",
+    "titles": {
+      "overview": "نمای کلی",
+      "transactions": "تراکنش‌ها",
+      "accounts": "حساب‌ها",
+      "investments": "سرمایه‌گذاری‌ها",
+      "creditCards": "کارت‌های اعتباری",
+      "loans": "وام‌ها",
+      "services": "خدمات",
+      "settings": "تنظیمات"
+    }
+  },
+  "navigation": {
+    "label": "ناوبری اصلی",
+    "items": {
+      "dashboard": "داشبورد",
+      "transactions": "تراکنش‌ها",
+      "accounts": "حساب‌ها",
+      "investments": "سرمایه‌گذاری‌ها",
+      "creditCards": "کارت‌های اعتباری",
+      "loans": "وام‌ها",
+      "services": "خدمات",
+      "settings": "تنظیمات"
+    }
   },
   "language": {
     "label": "زبان",
