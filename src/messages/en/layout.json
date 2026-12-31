@@ -5,6 +5,7 @@
   },
   "header": {
     "brandLabel": "BankDash",
+    "skipToContent": "Skip to main content",
     "titles": {
       "overview": "Overview",
       "transactions": "Transactions",
@@ -14,10 +15,22 @@
       "loans": "Loans",
       "services": "Services",
       "settings": "Settings"
+    },
+    "actions": {
+      "settings": "Open settings",
+      "profile": "Edit profile"
+    },
+    "search": {
+      "label": "Search pages",
+      "placeholder": "Search pages…",
+      "resultsLabel": "Search results",
+      "empty": "No pages found"
     }
   },
   "navigation": {
     "label": "Main navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
     "items": {
       "dashboard": "Dashboard",
       "transactions": "Transactions",

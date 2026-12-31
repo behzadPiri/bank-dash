@@ -5,6 +5,7 @@
   },
   "header": {
     "brandLabel": "بانک‌داش",
+    "skipToContent": "رفتن به محتوای اصلی",
     "titles": {
       "overview": "نمای کلی",
       "transactions": "تراکنش‌ها",
@@ -14,10 +15,22 @@
       "loans": "وام‌ها",
       "services": "خدمات",
       "settings": "تنظیمات"
+    },
+    "actions": {
+      "settings": "باز کردن تنظیمات",
+      "profile": "ویرایش پروفایل"
+    },
+    "search": {
+      "label": "جستجوی صفحه‌ها",
+      "placeholder": "جستجوی صفحه‌ها…",
+      "resultsLabel": "نتایج جستجو",
+      "empty": "صفحه‌ای پیدا نشد"
     }
   },
   "navigation": {
     "label": "ناوبری اصلی",
+    "openMenu": "باز کردن منوی ناوبری",
+    "closeMenu": "بستن منوی ناوبری",
     "items": {
       "dashboard": "داشبورد",
       "transactions": "تراکنش‌ها",

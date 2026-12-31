@@ -31,23 +31,33 @@ export function LanguageSwitcher({
     }
 
     const search = window.location.search;
-    router.replace(`${pathname}${search}`, {locale: nextLocale, scroll: false});
+    router.replace(`${pathname}${search}`, {
+      locale: nextLocale,
+      scroll: false
+    });
   }
 
   return (
-    <div role="group" aria-label={labels.label} className="flex items-center gap-2">
+    <div
+      role="group"
+      aria-label={labels.label}
+      className="flex shrink-0 items-center gap-2"
+    >
       {locales.map((code) => (
         <button
           key={code}
           type="button"
           lang={code}
           aria-pressed={code === locale}
-          aria-label={labels.switchTo.replace('{language}', labels.names[code])}
+          aria-label={labels.switchTo.replace(
+            '{language}',
+            labels.names[code]
+          )}
           onClick={() => changeLocale(code)}
           className={
             code === locale
-              ? 'rounded-chip border border-primary bg-primary px-3 py-1 text-body-2 text-on-primary'
-              : 'rounded-chip border border-line bg-surface px-3 py-1 text-body-2 text-fg-muted'
+              ? 'inline-flex h-10 items-center rounded-chip border border-primary bg-primary px-3 text-body-2 text-on-primary transition-colors'
+              : 'inline-flex h-10 items-center rounded-chip border border-line bg-surface px-3 text-body-2 text-fg-secondary transition-colors hover:bg-surface-subtle hover:text-fg active:bg-primary-soft'
           }
         >
           {labels.names[code]}

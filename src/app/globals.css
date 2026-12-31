@@ -309,3 +309,33 @@ html.theme-transition *::after {
     transition-delay: 0ms !important;
   }
 }
+
+/*
+ * drawer موبایل از inline-start باز می‌شود؛ در RTL جهت مخالف transform
+ * با متغیر CSS مدیریت می‌شود و reduced motion انتقال را حذف می‌کند.
+ */
+.mobile-drawer {
+  --drawer-hidden-offset: -100%;
+  transform: translateX(var(--drawer-hidden-offset));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 200ms ease;
+}
+
+html[dir="rtl"] .mobile-drawer {
+  --drawer-hidden-offset: 100%;
+}
+
+.mobile-drawer[data-open="true"] {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer {
+    transition: none;
+  }
+}

@@ -119,6 +119,7 @@ test('primary, muted, brand, and status text meet WCAG AA on canvas and surface'
 test('on-brand text and status text on soft backgrounds meet WCAG AA', () => {
   const pairs = [
     ['--color-text-on-brand', '--color-brand'],
+    ['--color-brand', '--color-brand-soft'],
     ['--color-accent', '--color-accent-soft'],
     ['--color-success', '--color-success-soft'],
     ['--color-warning', '--color-warning-soft'],
