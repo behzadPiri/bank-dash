@@ -22,7 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 >
 > **اولویت منابع:** دستور صریح مرحله ← `PRD.md` ← `docs/design-decisions.md` ← `docs/architecture.md` ← همین فایل ← `docs/figma/` و Figma (در صورت دسترسی مجاز). در صورت تعارض، حدس نزنید؛ توقف کنید و تعارض را گزارش دهید.
 >
-> **قانون توقف کد:** کد پیاده‌سازی تا دریافت prompt صریح مرحله بعد **متوقف** است. در این مرحله فقط مستندات مجاز بودند؛ هیچ کد برنامه، CSS، asset، config، پکیج یا lockfile تغییر نکرده است.
+> **قانون محدوده کد:** کد پیاده‌سازی فقط در محدوده prompt صریح همان مرحله مجاز است؛ خارج از آن هیچ کد برنامه، CSS، asset، config، پکیج یا lockfile تغییر نمی‌کند.
 
 ## 1. وضعیت فعلی مخزن / Repository snapshot
 
@@ -32,12 +32,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **استایل:** Tailwind CSS `4.3.3` و `@tailwindcss/turbopack` از طریق loader سفارشی در `next.config.ts`. هنوز tokens یا استایل داشبوردی ساخته نشده است.
 - **پیکربندی Next:** در `next.config.ts` مقدارهای `cacheComponents: true` و `partialPrefetching: true` فعال‌اند. پیش از نوشتن کد، مستندات مربوط در `node_modules/next/dist/docs/` را بخوانید (به‌ویژه `cacheComponents`، `partialPrefetching` و `layouts-and-pages`).
 - **کیفیت کد:** ESLint `^10` با flat config و `eslint-config-next` (`core-web-vitals` و TypeScript). اسکریپت‌های موجود: `dev`، `build`، `start`، `lint`. تست و اسکریپت جداگانه typecheck هنوز تعریف نشده‌اند.
-- **مدیریت پکیج:** npm (`package-lock.json` موجود است). هیچ کتابخانه UI، آیکون، state management، i18n، فرم یا theme نصب نشده است.
-- **وضعیت `src/`:** فقط اسکلت پیش‌فرض Create Next App:
-  - `src/app/layout.tsx`: ریشه با `lang="en"`، فونت‌های `Geist` و `Geist_Mono` (فقط `latin`) و metadata پیش‌فرض.
-  - `src/app/page.tsx`: صفحه نمونه Create Next App.
-  - `src/app/globals.css`: import تیلویند و متغیرهای پیش‌فرض `--background` / `--foreground` با `prefers-color-scheme`.
-  - `public/`: فقط SVGهای پیش‌فرض Next.js.
+- **مدیریت پکیج:** npm (`package-lock.json` موجود است). تنها پکیج جدید تأییدشده `next-intl` است؛ هیچ کتابخانه UI، آیکون، state management، فرم، theme، animation، toast، chart یا validation تأیید نشده است.
+- **وضعیت `src/`:** این snapshot مبنای پیش از پیاده‌سازی است؛ وضعیت جاری کد را از درخت مخزن و `git log` بگیرید. تصمیم‌های تأییدشده این سند بر کد جاری حاکم‌اند.
 - **Alias:** `@/*` به `./src/*` نگاشت شده است.
 - **مستندات پایه:** `PRD.md`، `docs/architecture.md`، `docs/design-decisions.md` و هفت فایل شواهد `docs/figma/` موجودند.
 - **README:** `README.md` هنوز متن پیش‌فرض Create Next App است.
@@ -50,14 +46,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - فایل‌های نامرتبط، تولیدی، build artifact، `.env` و secret هرگز تغییر/commit نمی‌شوند.
 - تصمیم‌های تأییدشده، پیشنهادها و سوالات باز در `PRD.md` و `docs/design-decisions.md` از هم جدا هستند؛ سوال باز را تصمیم‌گرفته‌شده فرض نکنید.
 - اگر داده/طراحی در دسترس نیست یا تعارض وجود دارد، توقف و گزارش دقیق الزامی است؛ مقدار حدسی جای داده تأییدشده نگذارید.
-- پکیج جدید فقط با تصمیم صریح. تنها پکیج جدید تأییدشده برای مرحله بعد `next-intl` است و در این مرحله نصب نمی‌شود. هیچ پکیج animation، toast، icon، chart، state management، form یا validation تأیید نشده است. پکیج تست component/E2E نیازمند تأیید جداگانه است.
+- پکیج جدید فقط با تصمیم صریح. تنها پکیج جدید تأییدشده `next-intl` است؛ نصب آن فقط در مرحله‌ای که prompt صریح اجازه دهد و پس از بررسی سازگاری با Next.js `16.5.3` و React `19.3.1` مجاز است. هیچ پکیج animation، toast، icon، chart، state management، form یا validation تأیید نشده است. پکیج تست component/E2E نیازمند تأیید جداگانه است.
 
 ## 3. معماری کانونیک / Canonical architecture
 
 **مرجع کامل:** `docs/architecture.md`. الگو را از این سند بگیرید؛ برای فهم معماری، صفحه دیگری را کپی یا حدس نزنید.
 
-- معماری **feature-based** است: یک feature واکنش‌گرا برای هر صفحه: `dashboard`، `transactions`، `accounts`، `investments`، `credit-cards`، `loans`، `services`، `settings`. Settings یک feature با سه زبانه `Edit Profile`، `Preferences` (برچسب Figma: `Preference`) و `Security` است.
-- routeها زیر `src/app/[locale]/(dashboard)/...` هستند. `page.tsx` نازک است و فقط routing، اعتبارسنجی locale/params، metadata، اتصال اولیه داده سمت سرور و رندر screen همان feature را انجام می‌دهد.
+- معماری **feature-based** است: یک feature واکنش‌گرا برای هر صفحه: `dashboard`، `transactions`، `accounts`، `investments`، `credit-cards`، `loans`، `services`، `settings`. Settings یک feature و یک route با سه زبانه `Edit Profile`، `Preferences` (برچسب Figma: `Preference`) و `Security` است که با query tabs نمایش داده می‌شوند: `?tab=edit-profile`، `?tab=preferences` و `?tab=security`. پیش‌فرض و fallback مقدار نامعتبر `edit-profile` است. `My Privileges` تا تصمیم مالک محصول در navigation نیست و route/placeholder ندارد.
+- routeها زیر `src/app/[locale]/(dashboard)/...` هستند. `page.tsx` نازک است و فقط routing، اعتبارسنجی locale/params، metadata، اتصال اولیه داده سمت سرور و رندر screen همان feature را انجام می‌دهد. مسیر Dashboard فارسی `/dashboard` و انگلیسی `/en/dashboard` است.
 - قالب feature:
 
 ```text
@@ -89,12 +85,14 @@ src/features/<feature>/
 
 ### 4.1 زبان و i18n
 
-- localeها: `fa` (پیش‌فرض، RTL) و `en` (LTR)؛ همیشه در URL حاضرند (`/fa/...` و `/en/...`).
-- locale نامعتبر باید به معادل آن در `fa` هدایت شود. `generateStaticParams` برای `fa` و `en` تعریف می‌شود.
-- تغییر زبان بدون refresh کامل صفحه و با حفظ مسیر و queryهای مرتبط است. زبان/جهت روی `<html>` با `lang` و `dir` منعکس می‌شوند.
+- localeها: `fa` (پیش‌فرض، RTL) و `en` (LTR). `fa` پیشوند URL ندارد (`/dashboard`) و `en` و هر locale غیرپیش‌فرض آینده پیشوند دارند (`/en/dashboard`)؛ این رفتار با next-intl `localePrefix: "as-needed"` و `defaultLocale: "fa"` است.
+- locale فقط از URL تعیین می‌شود؛ تشخیص cookie/`Accept-Language` غیرفعال است تا URL بدون پیشوند همیشه فارسی باشد.
+- هدایت‌ها: `/` → `/dashboard`، `/fa` → `/dashboard`، `/fa/dashboard` → `/dashboard`، `/en` → `/en/dashboard` و پیشوند locale پشتیبانی‌نشده مانند `/de/dashboard` → `/dashboard`؛ query string مرتبط حفظ می‌شود.
+- `generateStaticParams` در جایی که برای رندر استاتیک لازم است برای `fa` و `en` تعریف می‌شود. `src/proxy.ts` تنها فایل interception است (نه `middleware.ts`) و wrapper سفارشی فقط برای پیشوند locale پشتیبانی‌نشده/هدایت‌هاست؛ نباید API routes، Next.js internals، static assets، فایل‌های دارای extension یا routeهای معتبر را intercept کند.
+- تغییر زبان بدون refresh کامل صفحه و با APIهای navigation مربوط به next-intl و با حفظ مسیر و queryهای مرتبط است. زبان/جهت روی `<html>` با `lang` و `dir` (`fa`/`rtl` و `en`/`ltr`) منعکس می‌شوند.
 - با Next.js `16.5.3`، `next-intl` روی Next.js 16.3+ به‌صورت پیش‌فرض locale را از `next/root-params` می‌خواند؛ `setRequestLocale` در هر layout/page برنامه‌ریزی نمی‌شود مگر مستندات رسمی همان نسخه نصب‌شده لازم بودن آن را ثابت کند.
 - پیام‌ها: `src/messages/fa/{common,layout,dashboard,transactions,accounts,investments,credit-cards,loans,services,settings}.json` و مجموعه یکسان زیر `src/messages/en/`.
-- هدف: هر صفحه فقط `common`، `layout` و پیام‌های همان صفحه را دریافت کند. تقسیم فایل به‌تنهایی payload را کم نمی‌کند؛ اگر request config همه namespaceها را merge کند و client provider همه را بگیرد، فقط سازمان‌دهی است. مرحله skeleton باید از خروجی build/route بررسی و مستند کند چه پیام‌هایی به client هر صفحه می‌رسند و تا آن زمان ادعای per-page loading نکند.
+- هر صفحه فقط `common`، `layout` و پیام‌های همان صفحه را دریافت می‌کند؛ همه پیام‌های صفحات نباید در هر route یا client provider سراسری بارگذاری شوند. جداسازی payload باید از خروجی واقعی production اثبات شود، نه صرف تفکیک فایل‌ها.
 - مجموعه کلیدهای `fa` و `en` باید یکسان باشد. هیچ رشته کاربرمحور hardcode نمی‌شود؛ شامل metadata، validation، `aria-label` و برچسب نمودار.
 - اعداد، مبالغ، تاریخ‌ها و زمان نسبی با `Intl.*` و locale فعال قالب‌بندی می‌شوند.
 - از propertyهای منطقی استفاده کنید: `ms-*`/`me-*`، `ps-*`/`pe-*`، `start-*`/`end-*`، `text-start`/`text-end`، `border-s`/`border-e`، `rounded-s-*`/`rounded-e-*`. `left`/`right` فیزیکی فقط در موارد استثنایی و مستند (مثل آیکون جهت‌دار یا نمودار).
@@ -102,22 +100,24 @@ src/features/<feature>/
 
 ### 4.2 تم‌ها و توکن‌ها
 
-- تم‌های الزامی: **Morning** (Figma)، **Afternoon** (روشن گرم مشتق از Morning)، **Night** (سرمه‌ای تیره مشتق از Morning) و **Automatic**.
+- تم‌های الزامی: **Morning** (Figma)، **Afternoon** (روشن گرم مشتق از Morning)، **Night** (سرمه‌ای تیره مشتق از Morning) و **Automatic**. مقدارهای ترجیح تم: `morning`، `afternoon`، `night`، `automatic`.
 - انتخاب دستی بر Automatic اولویت دارد و بازگشت به Automatic ممکن است.
-- بازه‌های پیشنهادی Automatic (تأییدنشده): Morning `05:00–12:59`، Afternoon `13:00–18:59`، Night `19:00–04:59`. تا تأیید مالک محصول «پیشنهاد» بمانند.
+- بازه‌های تأییدشده Automatic بر اساس زمان محلی سیستم: Morning `05:00–12:59`، Afternoon `13:00–18:59`، Night `19:00–04:59`.
+- ترجیح تم در cookie با نام `bankdash-theme`، `Path=/`، `SameSite=Lax` و max age یک‌ساله ذخیره می‌شود؛ `localStorage` منبع اصلی نیست. نبود cookie معتبر به معنی `automatic` است.
 - Night صرفاً `prefers-color-scheme` تیره نیست؛ تم کامل با توکن مستقل است.
 - همه رنگ‌ها، فونت‌ها، اندازه‌ها، فاصله‌ها، radiusها، سایه‌ها و z-indexها در لایه مرکزی به‌صورت CSS custom properties معنایی تعریف می‌شوند (مثل `--color-bg-canvas`، `--color-bg-surface`، `--color-text-primary`، `--color-text-muted`، `--color-border`، `--color-brand`، `--color-accent`، `--color-success`، `--color-danger`، `--radius-card`، `--shadow-card`، `--space-*`، `--font-*`).
 - مقادیر خام پالت فقط در تعریف توکن‌ها مجازند. در کامپوننت‌ها hex/px تکراری یا arbitrary value پراکنده ممنوع است؛ از کلاس‌های معنایی Tailwind متصل به توکن استفاده کنید.
 - تم‌ها با override توکن‌های معنایی روی `html[data-theme="morning" | "afternoon" | "night"]` اعمال می‌شوند؛ کامپوننت‌ها هرگز بر اساس نام تم برای رنگ شاخه‌بندی نمی‌کنند.
 - رنگ نمودارها، وضعیت‌ها (success/warning/danger/info) و اسکلت‌های loading هم توکن دارند.
-- ترجیح تم ماندگار است و تم اولیه پیش از اولین paint مشخص می‌شود تا FOUC/hydration mismatch رخ ندهد. تغییر تم بدون refresh، بلافاصله و بدون جابه‌جایی layout است. در Automatic، عبور از مرز بازه‌ها و visible شدن مجدد تب تم را بازبینی می‌کند. کنتراست در هر سه تم باید قابل قبول باشد.
+- تم اولیه پیش از اولین paint روی `<html data-theme="...">` اعمال می‌شود تا FOUC/hydration mismatch رخ ندهد. تغییر تم بدون refresh و بدون layout shift است؛ فقط هنگام تغییر تم حل‌شده پس از بارگذاری اولیه، کلاس انتقال موقت روی `<html>` افزوده می‌شود و فقط رنگ‌های مرتبط (مانند `background-color`، `color`، `border-color`، `box-shadow`، `fill`، `stroke`) حدود ۴۰۰ms با easing نرم انتقال می‌یابند؛ `transition: all` ممنوع است و کلاس پس از پایان حذف می‌شود. بارگذاری اولیه انیمیشن ندارد و `prefers-reduced-motion: reduce` تغییر فوری است. در Automatic، عبور از مرزها و visible شدن مجدد تب تم را بازبینی می‌کند و تایمرها/listenerها cleanup می‌شوند. کنتراست در هر سه تم باید قابل قبول باشد.
 
 ### 4.3 فونت و آیکون
 
-- فونت‌ها local و با `next/font/local` بارگذاری می‌شوند: Vazirmatn برای فارسی و Inter برای انگلیسی، محدود به وزن‌های موردنیاز. منبع فایل‌های فونت در مخزن نیست و سوال باز است.
-- `layout.tsx` فعلی `Geist`/`Geist_Mono` را برای Latin بارگذاری می‌کند و با تایپوگرافی Figma همخوان نیست؛ اصلاح فقط در مرحله پیاده‌سازی.
+- فونت‌ها local و با `next/font/local` از چهار فایل دقیق مالک محصول در `src/core/fonts/` بارگذاری می‌شوند: `Vazir-FD-WOL.woff2` (Vazir 400)، `Vazir-Bold-FD-WOL.woff2` (Vazir 700)، `Geist-Medium.woff2` (Geist 500) و `Geist-Bold.woff2` (Geist 700). Geist Regular و فایل Inter وجود ندارند؛ دانلود یا جایگزینی مجاز نیست.
+- متن بدنه انگلیسی Geist Medium (500) و عنوان/تأکید انگلیسی Geist Bold (700) است. متن فارسی Vazir regular/bold است. پشته فارسی Vazir با fallback Geist برای لاتین و پشته انگلیسی Geist با fallback Vazir برای گلیف‌های فارسی است. `font-synthesis: none` (یا معادل معتبر) اعمال می‌شود تا مرورگر bold/italic ناموجود را جعل نکند.
+- CSS variable خانواده فونت‌ها در توکن‌های معنایی تعریف می‌شود؛ usage فونت‌های Google/starter قبلی حذف می‌شود.
 - آیکون‌ها کامپوننت SVG داخلی با `currentColor`، stroke/size/accessibility یکسان هستند؛ icon font یا پکیج آیکون ممنوع است.
-- آیکون‌ها/شکل‌های برداری از Figma به‌صورت SVG واقعی استخراج می‌شوند؛ اسکرین‌شات یا برش تصویری UI ممنوع است. `viewBox` حفظ می‌شود، رنگ‌های قابل تغییر با `currentColor`/توکن هم‌راستا می‌شوند و از ID تکراری پرهیز می‌شود.
+- آیکون‌ها/شکل‌های برداری فقط در صورت دسترسی مجاز Figma به‌صورت SVG واقعی استخراج می‌شوند؛ اسکرین‌شات یا برش تصویری UI ممنوع است. `viewBox` حفظ می‌شود، رنگ‌های قابل تغییر با `currentColor`/توکن هم‌راستا می‌شوند و از ID تکراری پرهیز می‌شود.
 - تصاویر واقعاً رستری (آواتار، تصویر کارت، illustration) با `next/image` و ابعاد/`alt` مناسب استفاده می‌شوند.
 
 ## 5. Feedback، Toast و Charts
@@ -150,8 +150,8 @@ src/features/<feature>/
 
 ## 8. قواعد پیاده‌سازی از Figma
 
-1. **پیش‌نیاز:** PRD/تصمیم‌های تأییدشده و `node-id` دقیق فریم همان صفحه بررسی و ثبت شده باشد؛ هرگز از حدس یا فریم مشابه استفاده نکنید.
-2. **خواندن داده Figma:** پیش از کدنویسی، `get_design_context` و در صورت نیاز `get_metadata`/`get_variable_defs` را برای همان `node-id` بگیرید. در صورت خطای quota/اتصال، تماس‌ها را متوقف کنید، خطای دقیق را گزارش کنید و رنگ/فاصله/تعامل حدسی نسازید. داده قبلی فقط با برچسب «تأییدشده در تاریخ X» قابل استفاده است.
+1. **پیش‌نیاز:** PRD/تصمیم‌های تأییدشده و در صورت دسترسی به Figma، `node-id` دقیق فریم همان صفحه بررسی و ثبت شده باشد؛ هرگز از حدس یا فریم مشابه استفاده نکنید.
+2. **خواندن داده Figma:** فراخوانی‌های Figma MCP فقط زمانی مجازند که prompt صریح همان مرحله آن‌ها را مجاز کرده باشد و سهمیه/دسترسی موجود باشد. در غیر این صورت از شواهد `docs/figma/` استفاده کنید، برچسب‌های measured/sampled/inferred و تعارض‌های حل‌نشده توکن را حفظ کنید و هیچ مقدار را «توکن رسمی Figma» نامید. در صورت خطای quota/اتصال هنگام فراخوانی مجاز، تماس‌ها را متوقف کنید، خطای دقیق را گزارش کنید و رنگ/فاصله/تعامل حدسی نسازید.
 3. **تطابق با فریم:** ساختار، سلسله‌مراتب، اندازه‌ها، فاصله‌ها و تایپوگرافی با فریم مرجع همان breakpoint بخواند؛ طراحی را بی‌دلیل بازطراحی/«بهتر» نکنید؛ اختلاف‌ها را مستند کنید.
 4. **محتوا:** متن‌های placeholder و غلط‌های Figma (مثل `digita currency`، `Many publishing`، ردیف تکراری `Business loans`، `Dipost`، `Envestment Value`، `Namain Card`، `Change Pic Code`، Lorem Ipsum، legend ناهماهنگ، مجموع نامعتبر Loans، بازده منفی سبز و دکمه outline توضیح‌داده‌نشده) را وارد محصول نکنید. متن از PRD/دیکشنری/داده واقعی بیاید.
 5. **حالت‌های اجباری:** Loading/Empty/Error/Partial و فرم validation/submitting/موفقیت/خطا و حالت‌های hover/focus/active/disabled.
@@ -204,7 +204,7 @@ npm run build
 - **File key:** `SivHAnR9ib9hlAcosggv2P`
 - **URL:** `https://www.figma.com/design/SivHAnR9ib9hlAcosggv2P/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=0-1`
 - **صفحه مرجع:** `0:1` (نام metadata: `dY~? Design`)
-- **محدودیت دسترسی:** در 2026-12-25 سهمیه Figma MCP روی پلن Starter تمام شد؛ در 2026-12-29 اولین `get_metadata` با خطای quota شکست خورد. توکن‌های رسمی Figma ناشناخته/تأییدنشده‌اند. پیش از هر پیاده‌سازی، `node-id` و داده طراحی باید دوباره با Figma تطبیق داده شود؛ در صورت عدم دسترسی توقف و گزارش خطا.
+- **محدودیت دسترسی:** در 2026-12-25 سهمیه Figma MCP روی پلن Starter تمام شد؛ در 2026-12-29 اولین `get_metadata` با خطای quota شکست خورد. توکن‌های رسمی Figma ناشناخته/تأییدنشده‌اند. فراخوانی Figma MCP فقط با مجوز صریح prompt همان مرحله و در صورت وجود سهمیه/دسترسی مجاز است؛ در غیر این صورت شواهد `docs/figma/` با حفظ برچسب‌های measured/sampled/inferred و تعارض‌های حل‌نشده مبناست و نباید توکن رسمی ادعا شود. مقدار `#1814F3` در Morning فقط مقدار موقت measured/نمونه‌برداری‌شده است و تعارض با `#2D60FF` حل‌نشده باقی می‌ماند.
 - شواهد تفصیلی در `docs/figma/` (هفت فایل: `README.md`، `screen-inventory.md`، `design-tokens.md`، `design-tokens.json`، `components-and-assets.md`، `content-and-interactions.md`، `gaps-and-decisions.md`).
 
 ### 11.1 رجیستری نودها (مرجع قبلی؛ نیازمند تطبیق مجدد)
@@ -241,10 +241,11 @@ npm run build
 - توکن‌های رسمی Figma، تایپوگرافی دقیق، گرادیان کامل و سایه‌ها.
 - تعارض آبی اصلی `#1814F3` نمونه در برابر `#2D60FF` ثبت قبلی و تفاوت گرادیان کارت.
 - دامنه Auth/API واقعی.
-- منبع فایل‌های فونت Vazirmatn/Inter و وزن‌های دقیق.
-- تأیید بازه‌های Automatic پیشنهادی و مکانیزم ذخیره تم/SSR.
-- URL زبانه‌های Settings، مسیر ریشه Dashboard، ناسازگاری پس‌زمینه/radius موبایل.
+- ناسازگاری پس‌زمینه/radius موبایل.
 - طراحی حالت‌های تعاملی/فرم/نمودار که در Figma وجود ندارد و متن نهایی محصول/ترجمه‌ها.
+- وضعیت assetهای برداری/رستری و رفتار ردیف‌های peeking موبایل.
+
+تصمیم‌های حل‌شده (locale URLs، مسیر Dashboard، query tabs و fallback در Settings، فونت‌های محلی و وزن‌ها، بازه‌های Automatic، ماندگاری تم و قاعده دسترسی Figma) در بخش‌های 4 و 8 و 11 همین سند و در `docs/design-decisions.md` ثبت شده‌اند.
 
 **گزارش اجباری پایان هر مرحله:** فهرست کوتاه اختلاف‌ها/ابهام‌ها، داده در دسترس نبوده Figma، حالت‌های تعریف‌نشده، فرض‌های موقت، تصمیم‌های نیازمند تأیید و تفاوت متن Figma با PRD را گزارش دهید.
 

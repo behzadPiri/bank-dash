@@ -2,7 +2,7 @@
 
 > **وضعیت:** الگوی کانونیک معماری برای همه مراحل پیاده‌سازی.
 > **تاریخ:** 2026-12-31
-> **محدوده:** سند فنی/معماری؛ هیچ کد، پوشه، پکیج یا تنظیمی در این مرحله ایجاد یا تغییر نکرده است.
+> **محدوده:** سند فنی/معماری؛ پیاده‌سازی هر بخش فقط با prompt صریح همان مرحله و طبق Quality Gates و GitHub workflow مجاز است.
 >
 > هر prompt پیاده‌سازی در آینده باید به این سند ارجاع دهد. عامل نباید برای فهم الگو مجبور باشد معماری یک صفحه دیگر را کپی یا حدس بزند. در صورت تعارض بین این سند، `PRD.md`، `docs/design-decisions.md` و `AGENTS.md`، توقف و گزارش تعارض الزامی است.
 
@@ -13,8 +13,8 @@
 - **Server Component پیش‌فرض** است؛ `"use client"` فقط روی کوچک‌ترین جزیره تعاملی لازم قرار می‌گیرد.
 - منطق از نمایش جدا است: screen فایل‌ها بخش‌ها را compose می‌کنند و نگرانی‌های منطقی مستقل در hookهای همان feature قرار می‌گیرند.
 - داده mock فقط از طریق repository در دسترس است؛ جایگزینی با API واقعی نباید بازنویسی کامپوننت‌ها را لازم کند.
-- پکیج جدید فقط با تصمیم صریح؛ تنها پکیج جدید تأییدشده برای مرحله بعد `next-intl` است و در این مرحله نصب نمی‌شود.
-- هیچ کد پیاده‌سازی تا دریافت دستور صریح مرحله بعد نوشته یا تغییر داده نمی‌شود.
+- پکیج جدید فقط با تصمیم صریح؛ تنها پکیج جدید تأییدشده `next-intl` است و نصب آن فقط در مرحله‌ای که prompt صریح اجازه دهد انجام می‌شود.
+- هیچ کد پیاده‌سازی خارج از محدوده prompt صریح هر مرحله نوشته یا تغییر داده نمی‌شود.
 
 ## 2. ساختار کانونیک پوشه‌ها
 
@@ -41,9 +41,9 @@ src/
           page.tsx
         settings/
           page.tsx
-  proxy.ts                      # request interception آینده برای next-intl؛ نه middleware.ts
+  proxy.ts                      # request interception next-intl؛ نه middleware.ts
   core/
-    fonts/                      # تعریف فونت‌های سراسری Vazirmatn/Inter با next/font/local
+    fonts/                      # تعریف فونت‌های محلی Vazir/Geist با next/font/local
     theme/                      # تعریف تم‌ها، توکن‌های معنایی و منطق زمان Automatic
     config/                     # پیکربندی سراسری اپلیکیشن
   i18n/
@@ -170,7 +170,7 @@ src/
 | Services | `services` | `services` | خدمات |
 | Settings | `settings` | `settings` | یک feature با سه زبانه Edit Profile / Preferences / Security |
 
-مسیر ریشه Dashboard (`/[locale]` در برابر `/[locale]/dashboard`) و نمایش URL زبانه‌های Settings از سوالات باز هستند و نباید بدون تصمیم صریح قطعی شوند.
+مسیر Dashboard در فارسی `/dashboard` و در انگلیسی `/en/dashboard` است. Settings روی یک route با query tabs است: `?tab=edit-profile`، `?tab=preferences` و `?tab=security`؛ زبانه پیش‌فرض `edit-profile` است و مقدار نامعتبر به آن برمی‌گردد. `My Privileges` تا تصمیم مالک محصول در navigation نیست و route یا صفحه placeholder ندارد. مسیر `/` به `/dashboard`، `/fa` و `/fa/dashboard` به `/dashboard`، `/en` به `/en/dashboard` و پیشوند locale پشتیبانی‌نشده مانند `/de/dashboard` به `/dashboard` هدایت می‌شود.
 
 ### 3.2 قواعد `page.tsx`
 
@@ -262,7 +262,7 @@ src/features/<feature>/
 
 ## 9. پکیج‌ها
 
-- **تنها پکیج جدید تأییدشده برای مرحله پیاده‌سازی بعدی:** `next-intl`. در این مرحله نصب نمی‌شود.
+- **تنها پکیج جدید تأییدشده:** `next-intl`؛ نصب فقط با مجوز صریح prompt همان مرحله و پس از بررسی سازگاری با Next.js `16.5.3` و React `19.3.1`.
 - هیچ پکیج انیمیشن، toast، icon، chart، state management، form یا validation تأیید نشده است.
 - کتابخانه‌های تست component/E2E نیازمند تأیید جداگانه هستند.
 - پیش از افزودن هر پکیج، نیاز مشخص و گزینه‌های موجود/الزام PRD بررسی و تصمیم ثبت می‌شود.
@@ -272,17 +272,18 @@ src/features/<feature>/
 ### 10.1 Localeها و routing
 
 - localeها: `fa` (پیش‌فرض، RTL) و `en` (LTR).
-- هر دو locale همیشه در URL حاضرند: `/fa/...` و `/en/...`.
-- locale نامعتبر باید با اعتبارسنجی صریح به معادل آن در locale پیش‌فرض (`fa`) هدایت شود.
-- تغییر زبان باید مسیر و queryهای مرتبط را حفظ کند و بدون refresh کامل صفحه انجام شود.
-- `generateStaticParams` برای `fa` و `en` تعریف می‌شود.
-- زبان و جهت روی `<html>` با `lang` و `dir` منعکس می‌شوند.
+- `fa` پیشوند URL ندارد (`/dashboard`) و `en` و هر locale غیرپیش‌فرض آینده پیشوند دارند (`/en/dashboard`)؛ این رفتار با next-intl `localePrefix: "as-needed"` و `defaultLocale: "fa"` پیاده می‌شود.
+- locale فقط از URL تعیین می‌شود؛ تشخیص locale از cookie یا `Accept-Language` غیرفعال است تا URL بدون پیشوند همیشه فارسی باشد.
+- `/` به `/dashboard`، `/fa` و `/fa/dashboard` به `/dashboard`، `/en` به `/en/dashboard` و پیشوند locale پشتیبانی‌نشده مانند `/de/dashboard` به معادل فارسی `/dashboard` هدایت می‌شود؛ query string مرتبط در هدایت locale حفظ می‌شود.
+- تغییر زبان باید مسیر و queryهای مرتبط را حفظ کند و بدون refresh کامل صفحه با APIهای navigation مربوط به next-intl انجام شود.
+- `generateStaticParams` در جایی که برای رندر استاتیک لازم است برای `fa` و `en` تعریف می‌شود.
+- زبان و جهت روی `<html>` با `lang` و `dir` منعکس می‌شوند (`fa`/`rtl` و `en`/`ltr`).
 - سوئیچر زبان باید برای صفحه‌خوان و کیبورد قابل استفاده باشد و وضعیت انتخاب‌شده را مشخص کند.
 
 ### 10.2 Next.js 16.5.3 و next-intl
 
-- فایل request interception آینده **`src/proxy.ts`** است؛ هرگز `middleware.ts` قدیمی برنامه‌ریزی/ایجاد نشود.
-- برای Next.js 16.3+، `next-intl` به‌صورت پیش‌فرض locale را از `next/root-params` می‌خواند. بنابراین `setRequestLocale` را در هر layout/page برنامه‌ریزی نکنید، مگر اینکه مستندات رسمی همان نسخه نصب‌شده `next-intl` ثابت کند هنوز لازم است. این مورد باید در مرحله skeleton با نسخه دقیق نصب‌شده بررسی شود.
+- فایل request interception **`src/proxy.ts`** است؛ هرگز `middleware.ts` قدیمی ایجاد نشود. wrapper سفارشی فقط برای پیشوندهای locale پشتیبانی‌نشده و هدایت‌های لازم به کار می‌رود و نباید API routes، Next.js internals، static assets، فایل‌های دارای extension یا routeهای معتبر برنامه را intercept کند.
+- برای Next.js 16.3+، `next-intl` به‌صورت پیش‌فرض locale را از `next/root-params` می‌خواند. بنابراین `setRequestLocale` را در هر layout/page برنامه‌ریزی نکنید، مگر اینکه مستندات رسمی همان نسخه نصب‌شده `next-intl` لازم بودن آن را ثابت کند.
 
 ### 10.3 فایل‌های پیام
 
@@ -306,28 +307,35 @@ src/messages/en/{common,layout,dashboard,transactions,accounts,investments,credi
 
 ## 11. فونت‌ها
 
-- فونت‌ها **local** و با `next/font/local` بارگذاری می‌شوند:
-  - **Vazirmatn** برای فارسی.
-  - **Inter** برای انگلیسی.
-- فقط وزن‌های موردنیاز بارگذاری می‌شوند.
-- فایل‌های فونت در حال حاضر در مخزن نیستند؛ منبع فایل‌ها و وزن‌های دقیق سوال باز است.
-- `src/app/layout.tsx` فعلی `Geist`/`Geist_Mono` را برای Latin بارگذاری می‌کند و با تایپوگرافی هدف همخوان نیست؛ اصلاح آن فقط در مرحله پیاده‌سازی مجاز است.
-- خانواده فونت و اندازه‌ها در توکن‌های معنایی متمرکز می‌شوند.
+- فونت‌ها **local** و با `next/font/local` بارگذاری می‌شوند. فایل‌های دقیق مالک محصول در `src/core/fonts/` عبارت‌اند از:
+  - `Vazir-FD-WOL.woff2` برای Vazir weight 400.
+  - `Vazir-Bold-FD-WOL.woff2` برای Vazir weight 700.
+  - `Geist-Medium.woff2` برای Geist weight 500.
+  - `Geist-Bold.woff2` برای Geist weight 700.
+- Geist Regular و فایل Inter در این پروژه وجود ندارند؛ دانلود یا جایگزینی فونت دیگر مجاز نیست.
+- متن بدنه انگلیسی از Geist Medium (500) و عنوان/تأکید انگلیسی از Geist Bold (700) استفاده می‌کند. متن فارسی Vazir regular/bold است.
+- پشته فونت فارسی: Vazir در اولویت و Geist به‌عنوان fallback برای گلیف‌های لاتین. پشته فونت انگلیسی: Geist در اولویت و Vazir به‌عنوان fallback برای گلیف‌های فارسی.
+- `font-synthesis: none` (یا معادل معتبر) اعمال می‌شود تا مرورگر وزن bold/italic ناموجود را جعل نکند.
+- CSS variable خانواده فونت‌ها و اندازه‌ها در توکن‌های معنایی متمرکز می‌شوند؛ استفاده از Google Fonts یا font starter قبلی حذف می‌شود.
 
 ## 12. تم‌ها و توکن‌ها
 
 - تم‌ها: **Morning** (Figma)، **Afternoon** (روشن گرم مشتق از Morning)، **Night** (سرمه‌ای تیره مشتق از Morning) و **Automatic**.
 - انتخاب دستی بر Automatic اولویت دارد و بازگشت به Automatic ممکن است.
-- بازه‌های پیشنهادی Automatic (تأییدنشده): Morning `05:00–12:59`، Afternoon `13:00–18:59`، Night `19:00–04:59`.
+- بازه‌های تأییدشده Automatic بر اساس زمان محلی سیستم: Morning `05:00–12:59`، Afternoon `13:00–18:59`، Night `19:00–04:59`.
+- ترجیح تم در cookie با نام `bankdash-theme`، `Path=/`، `SameSite=Lax` و max age یک‌ساله ذخیره می‌شود؛ `localStorage` منبع اصلی نیست. نبود cookie معتبر به معنی `automatic` است.
+- مقدارهای ترجیح تم: `morning`، `afternoon`، `night` و `automatic`. تم حل‌شده پیش از اولین paint روی `<html data-theme="...">` اعمال می‌شود.
 - رنگ‌ها، فونت‌ها، اندازه‌ها، فاصله‌ها، radiusها، سایه‌ها و z-indexها در یک لایه مرکزی به‌صورت **CSS custom properties معنایی** تعریف می‌شوند (مثلاً `--color-bg-canvas`، `--color-bg-surface`، `--color-text-primary`، `--color-text-muted`، `--color-border`، `--color-brand`، `--color-accent`، `--color-success`، `--color-warning`، `--color-danger`، `--color-info`، `--radius-card`، `--shadow-card`، `--space-*`، `--font-*`).
 - مقادیر خام پالت فقط در تعریف توکن‌ها مجازند؛ در کامپوننت‌ها hex/px تکراری یا arbitrary valueهای پراکنده ممنوع است. از کلاس‌های معنایی Tailwind متصل به توکن‌ها استفاده شود.
 - تم‌ها با override کردن توکن‌های معنایی روی `html[data-theme="morning" | "afternoon" | "night"]` اعمال می‌شوند؛ کامپوننت‌ها هرگز برای رنگ بر اساس نام تم شاخه‌بندی نمی‌کنند.
 - رنگ نمودارها، وضعیت‌ها (success/warning/danger/info) و اسکلت‌های loading هم توکن دارند.
 - ترجیح تم ماندگار است و تم اولیه پیش از اولین paint مشخص می‌شود تا FOUC/hydration mismatch رخ ندهد.
-- در Automatic، عبور از مرز بازه‌ها و visible شدن مجدد تب تم را بازبینی می‌کند.
-- تغییر تم نباید layout را جابه‌جا کند و کنتراست متن/کنترل‌ها در هر سه تم باید قابل قبول باشد.
+- در Automatic، عبور از مرز بازه‌ها و visible شدن مجدد تب تم را بازبینی می‌کند و تایمرها/listenerها cleanup می‌شوند.
+- تغییر تم کاربر یا Automatic بدون refresh و بدون layout shift است. فقط هنگام تغییر تم حل‌شده پس از بارگذاری اولیه، کلاس انتقال موقت روی `<html>` افزوده می‌شود؛ فقط رنگ‌های مرتبط (مانند `background-color`، `color`، `border-color`، `box-shadow`، `fill`، `stroke`) حدود ۴۰۰ms با easing نرم انتقال می‌یابند، `transition: all` ممنوع است و کلاس پس از پایان حذف می‌شود. بارگذاری اولیه انیمیشن ندارد و `prefers-reduced-motion: reduce` تغییر فوری را تضمین می‌کند.
+- کنتراست متن/کنترل‌ها در هر سه تم باید قابل قبول باشد.
 - Night صرفاً `prefers-color-scheme` تیره نیست؛ یک تم کامل با توکن‌های مستقل است.
-- توکن‌های رسمی Figma ناشناخته‌اند و تعارض آبی اصلی (`#1814F3` نمونه در برابر `#2D60FF` ثبت قبلی) حل‌نشده است؛ هیچ مقدار حدسی به‌عنوان توکن رسمی ثبت نمی‌شود.
+- توکن‌های رسمی Figma ناشناخته‌اند و تعارض آبی اصلی (`#1814F3` نمونه در برابر `#2D60FF` ثبت قبلی) حل‌نشده است؛ هیچ مقدار حدسی به‌عنوان توکن رسمی ثبت نمی‌شود. استفاده از `#1814F3` در Morning فقط به‌عنوان مقدار موقت measured/نمونه‌برداری‌شده مجاز است.
+- فراخوانی Figma MCP فقط با مجوز صریح prompt همان مرحله و در صورت وجود سهمیه/دسترسی مجاز است؛ در غیر این صورت شواهد `docs/figma/` با حفظ برچسب‌های measured/sampled/inferred و تعارض‌های حل‌نشده مبناست.
 
 ## 13. آیکون‌ها
 
@@ -421,6 +429,6 @@ npm run build
 - پکیج‌های تست component/E2E نیازمند تأیید جداگانه هستند.
 - promptهای پیاده‌سازی آینده باید به `docs/architecture.md` ارجاع دهند؛ عامل نباید منتظر دستور «مثل صفحه دیگر بساز» بماند.
 
-## 19. مرز این مرحله
+## 19. مرز پیاده‌سازی
 
-این سند فقط معماری را تعریف می‌کند. هیچ‌کدام از پوشه‌ها، فایل‌های `src/`، پکیج `next-intl`، فونت‌ها، توکن‌ها یا تست‌ها در این مرحله ایجاد نشده‌اند. شروع هر بخش فقط با prompt صریح مرحله بعد و پس از رعایت Quality Gates و GitHub workflow مجاز است.
+این سند مرجع معماری است و به‌تنهایی مجوز کدنویسی نیست. ایجاد هر پوشه، فایل `src/`، نصب `next-intl`، افزودن فونت‌ها، توکن‌ها یا تست‌ها فقط در محدوده prompt صریح هر مرحله و پس از رعایت Quality Gates و GitHub workflow مجاز است.
