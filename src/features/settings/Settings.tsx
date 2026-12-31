@@ -36,15 +36,19 @@ export function Settings({
 
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
-      <p className="text-slate-600">{t('description')}</p>
+      <h1 className="text-heading-1 font-bold text-fg">{t('title')}</h1>
+      <p className="text-body-1 text-fg-muted">{t('description')}</p>
       <nav aria-label={t('tabsLabel')} className="flex flex-wrap gap-2">
         {tabIds.map((tab) => (
           <Link
             key={tab}
             href={{pathname: '/settings', query: {tab}}}
             aria-current={tab === activeTab ? 'page' : undefined}
-            className="rounded-md border border-slate-300 px-3 py-1 text-sm aria-[current=page]:bg-slate-900 aria-[current=page]:text-white"
+            className={
+              tab === activeTab
+                ? 'rounded-chip border border-primary bg-primary px-4 py-2 text-body-2 text-on-primary'
+                : 'rounded-chip border border-line bg-surface px-4 py-2 text-body-2 text-fg-muted'
+            }
           >
             {t(tabMessageKeys[tab])}
           </Link>

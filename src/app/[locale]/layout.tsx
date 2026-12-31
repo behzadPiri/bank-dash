@@ -1,6 +1,8 @@
 import type {Metadata} from 'next';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations} from 'next-intl/server';
+import {geist, vazir} from '@/core/fonts';
+import {themeBootstrapScript} from '@/core/theme';
 import {resolveAppLocale} from '@/i18n/locale';
 import {getLocaleDirection, routing} from '@/i18n/routing';
 import '../globals.css';
@@ -22,9 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * ریشه سند HTML؛ locale را از پارامتر مسیر اعتبارسنجی می‌کند و `lang`/`dir`
- * را مطابق آن روی `<html>` قرار می‌دهد. فقط پیام‌های مشترک `common` و
- * `layout` به client provider داده می‌شوند؛ پیام‌های صفحات در سرور می‌مانند.
+ * ریشه سند HTML؛ locale را از پارامتر مسیر اعتبارسنجی می‌کند، `lang`/`dir`
+ * را مطابق آن قرار می‌دهد، فونت‌های محلی Vazir/Geist را با CSS variable متصل
+ * می‌کند و اسکریپت bootstrap تم را پیش از اولین paint در head قرار می‌دهد.
+ * فقط پیام‌های مشترک `common` و `layout` به client provider داده می‌شوند.
  */
 export default async function LocaleLayout({
   children,
@@ -38,7 +41,17 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={getLocaleDirection(locale)}>
+    <html
+      lang={locale}
+      dir={getLocaleDirection(locale)}
+      className={`${vazir.variable} ${geist.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{__html: themeBootstrapScript}}
+        />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
           {children}

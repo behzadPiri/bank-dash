@@ -14,9 +14,9 @@ export function CreditCards({locale}: {locale: AppLocale}) {
   const t = getPageTranslator(locale, messages);
 
   return (
-    <section className="space-y-3">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
-      <p className="text-slate-600">{t('description')}</p>
+    <section className="space-y-4">
+      <h1 className="text-heading-1 font-bold text-fg">{t('title')}</h1>
+      <p className="text-body-1 text-fg-muted">{t('description')}</p>
     </section>
   );
 }

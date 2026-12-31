@@ -44,7 +44,11 @@ export function LanguageSwitcher({
           aria-pressed={code === locale}
           aria-label={labels.switchTo.replace('{language}', labels.names[code])}
           onClick={() => changeLocale(code)}
-          className="rounded-md border border-slate-300 px-3 py-1 text-sm aria-pressed:bg-slate-900 aria-pressed:text-white"
+          className={
+            code === locale
+              ? 'rounded-chip border border-primary bg-primary px-3 py-1 text-body-2 text-on-primary'
+              : 'rounded-chip border border-line bg-surface px-3 py-1 text-body-2 text-fg-muted'
+          }
         >
           {labels.names[code]}
         </button>
