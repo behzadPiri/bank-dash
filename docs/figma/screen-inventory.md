@@ -1,6 +1,6 @@
 # Figma Screen Inventory
 
-**Correction date:** 2026-12-30  
+**Correction date:** 2026-12-30\
 **Status:** **Screen identity, structure, and visible content are visually confirmed; geometry is measured and flat colors are sampled from 30 exported PNGs as implementation references; official Figma tokens remain unknown/unverified.**
 
 > **Evidence labels:**

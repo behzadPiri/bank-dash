@@ -1,6 +1,6 @@
 # Figma Components and Assets
 
-**Correction date:** 2026-12-30  
+**Correction date:** 2026-12-30\
 **Status:** **Formal Figma components, variants/properties, Auto Layout, and asset node details remain unknown/unverified.** Export-derived geometry and visible repeated patterns are documented as implementation references only, separated from prior `AGENTS.md` references and official tokens.
 
 > **Evidence labels:**

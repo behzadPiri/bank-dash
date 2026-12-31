@@ -1,8 +1,8 @@
 # BankDash Figma Extraction, Visual Inspection, and Export Measurement Audit
 
-**Original Figma MCP extraction attempt:** 2026-12-29  
-**Visual-inspection findings:** 2026-12-29  
-**Export measurement/sampling:** 2026-12-30  
+**Original Figma MCP extraction attempt:** 2026-12-29\
+**Visual-inspection findings:** 2026-12-29\
+**Export measurement/sampling:** 2026-12-30\
 **Documentation correction:** 2026-12-30
 
 **Current status:** **Structure/content is visually confirmed; geometry is measured and flat-area colors are sampled from the 30 exported frame PNGs as implementation references; official Figma variables/styles/tokens remain unknown/unverified.** Figma MCP design reads remain blocked by the Starter-plan quota error recorded below. No Figma calls were made for the export stage.

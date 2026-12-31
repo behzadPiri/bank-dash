@@ -1,6 +1,6 @@
 # Figma Design Tokens and Export-Derived References
 
-**Correction date:** 2026-12-30  
+**Correction date:** 2026-12-30\
 **Status:** **Official Figma variables/styles/tokens remain unknown/unverified.** The values below are separated by evidence type: visually confirmed structure/content, measured geometry and sampled flat colors from the 30 exported frame PNGs (**implementation references only**), inferences from export, and previously recorded `AGENTS.md` references. No sample overwrites a recorded value.
 
 > **Evidence labels:**

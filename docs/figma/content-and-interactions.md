@@ -1,6 +1,6 @@
 # Figma Content, Forms, Navigation, and Interactions
 
-**Correction date:** 2026-12-30  
+**Correction date:** 2026-12-30\
 **Status:** **Visible content, structure, selected actions, and template risks are recorded from the visual inspection and exported frame review. Export-derived geometry/colors are implementation references; official Figma tokens, interaction states, validation behavior, and prototype data remain unknown/unverified.**
 
 > **Evidence labels:**

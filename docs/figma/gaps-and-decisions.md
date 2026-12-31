@@ -1,6 +1,6 @@
 # Figma Gaps, conflicts, and Open Decisions
 
-**Correction date:** 2026-12-30  
+**Correction date:** 2026-12-30\
 **Status:** **Export-derived geometry is measured and flat colors are sampled as implementation references. Official Figma tokens/variables/styles, Auto Layout rules, component variants, missing screens/states, and all product/architecture decisions remain unknown or unapproved.** No proposal is decided.
 
 > **Evidence labels:**
